@@ -3,68 +3,141 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Sergio García López — Web Software Engineer. Desarrollo web, UI/UX y animación." />
-    <meta name="theme-color" content="#0b0b0e" />
-    <title>Sergio García López | Web Software Engineer</title>
+    <meta name="description" content="Sergio García López — Software Engineer. Experience, education and projects." />
+    <meta name="theme-color" content="#f5f5f7" />
+    <title>Sergio García López — Software Engineer</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"
-    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231d1d1f'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="styles/styles.css" />
 
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script type="module" src="src/main.js" defer></script>
   </head>
   <body>
-    <section class="hero">
-      <canvas id="hero-canvas" aria-hidden="true"></canvas>
-      <div class="hero-content">
-        <span class="hero-eyebrow">Web Software Engineer</span>
-        <h1 class="hero-title">
-          <span class="line"><span id="name">Sergio García López</span></span>
-        </h1>
-        <p class="hero-sub" id="tagline">Innovative Web Development, UI/UX</p>
-        <p class="hero-sub" id="intro"></p>
-        <div class="hero-links" id="links"></div>
+    <nav class="nav" id="nav">
+      <a href="#top" class="nav-name">Sergio García</a>
+      <div class="nav-links">
+        <a href="#experiencia" data-i18n="nav_experience">Experiencia</a>
+        <a href="#formacion" data-i18n="nav_education">Formación</a>
+        <a href="#proyectos" data-i18n="nav_projects">Proyectos</a>
+        <a href="#contacto" data-i18n="nav_contact">Contacto</a>
+        <button class="lang" id="lang-toggle" type="button" data-i18n-label="lang_label">EN</button>
       </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero" id="top">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-text">
+        <p class="kicker" data-split data-i18n="hero_kicker">Software Engineer</p>
+        <h1 class="hero-title" data-split>Sergio García López</h1>
+        <p class="hero-lead" id="lead" data-split></p>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span></span></div>
+    </header>
+
+    <!-- PRESENTACIÓN -->
+    <section class="statement">
+      <div class="portrait-wrap">
+        <figure class="portrait">
+          <img src="src/photo.jpeg" alt="Sergio García López" loading="lazy" />
+        </figure>
+        <p class="portrait-caption">
+          <strong>Sergio García López</strong>
+          <span id="caption-role"></span>
+        </p>
+      </div>
+      <p class="statement-text" id="statement" data-i18n="statement"></p>
     </section>
 
     <main>
-      <section id="experience" class="wrap">
-        <p class="eyebrow">Trayectoria</p>
-        <h2 class="section-title">Experiencia</h2>
-        <div class="timeline-wrap">
-          <span class="timeline-line"></span>
-          <ol class="timeline" id="timeline"></ol>
+      <!-- EXPERIENCIA -->
+      <section id="experiencia" class="section">
+        <div class="section-grid">
+          <div class="section-head">
+            <p class="kicker" data-i18n="exp_kicker">Trayectoria</p>
+            <h2 class="section-title" data-i18n="exp_title">Experiencia.</h2>
+          </div>
+          <div class="timeline-wrap">
+            <span class="timeline-line"></span>
+            <ol class="timeline" id="timeline"></ol>
+          </div>
         </div>
       </section>
 
-      <section id="projects" class="wrap">
-        <p class="eyebrow">Trabajo</p>
-        <h2 class="section-title">Proyectos</h2>
-        <div class="grid" id="project-grid"></div>
+      <!-- CASO DE ESTUDIO: Clinily -->
+      <section id="clinily" class="section case">
+        <p class="kicker" id="case-kicker"></p>
+        <h2 class="case-logo-wrap" id="case-title"></h2>
+        <p class="case-intro" id="case-intro"></p>
+        <ul class="case-grid" id="case-grid"></ul>
+        <div class="chips" id="case-stack"></div>
+        <div class="contact-links case-links" id="case-links"></div>
       </section>
 
-      <section id="contact" class="wrap contact reveal">
-        <p class="eyebrow">Contacto</p>
-        <h2 class="section-title">Hablemos</h2>
-        <p>Abierto a proyectos y nuevas oportunidades.</p>
-        <div class="hero-links">
-          <a class="btn" href="https://github.com/sergiosoftdev" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/sergiosoftdev/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <!-- FORMACIÓN -->
+      <section id="formacion" class="section">
+        <div class="section-grid">
+          <div class="section-head">
+            <p class="kicker" data-i18n="edu_kicker">Formación</p>
+            <h2 class="section-title" data-i18n="edu_title">Títulos.</h2>
+          </div>
+          <div class="stack-list">
+            <ul class="edu-list" id="education"></ul>
+            <div class="cert-block" id="certs-block">
+              <p class="kicker" data-i18n="certs">Certificaciones</p>
+              <ul class="edu-list" id="certs"></ul>
+            </div>
+            <div class="cert-block">
+              <p class="kicker" data-i18n="languages">Idiomas</p>
+              <ul class="edu-list" id="languages"></ul>
+            </div>
+            <div class="cert-block">
+              <p class="kicker" data-i18n="tools">Herramientas</p>
+              <div class="chips" id="skills"></div>
+            </div>
+          </div>
         </div>
+      </section>
+
+      <!-- PROYECTOS: scroll horizontal fijado -->
+      <section class="projects" id="proyectos">
+        <div class="projects-sticky">
+          <div class="projects-head">
+            <p class="kicker" data-i18n="proj_kicker">Trabajo personal</p>
+            <h2 class="section-title" data-i18n="proj_title">Proyectos.</h2>
+          </div>
+          <div class="projects-track" id="project-track"></div>
+        </div>
+      </section>
+
+      <!-- CONTACTO -->
+      <section class="contact section" id="contacto">
+        <p class="kicker" data-i18n="contact_kicker">Contacto</p>
+        <h2 class="contact-title" id="contact-title" data-i18n="contact_title">Hablemos.</h2>
+        <p class="contact-sub" data-i18n="contact_sub">Abierto a proyectos y nuevas oportunidades.</p>
+        <div class="contact-actions">
+          <button class="pill" id="copy-email" type="button">
+            <span id="email-label"></span>
+          </button>
+          <div id="contact-links" class="contact-links-inner"></div>
+        </div>
+        <p class="contact-phone"><a id="phone-link" href="#"></a></p>
       </section>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <span>© <span id="year">2026</span> Sergio García López</span>
-        <span>Hecho con GSAP + Three.js</span>
-      </div>
+    <footer class="footer">
+      <span>© <span id="year">2026</span> Sergio García López</span>
+      <span data-i18n="footer_place">València, España</span>
     </footer>
   </body>
 </html>
