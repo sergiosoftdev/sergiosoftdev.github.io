@@ -333,7 +333,7 @@ ul, ol { list-style: none; }
   border-bottom: 1px solid var(--line);
 }
 
-.edu-list .when { color: var(--ink-3); font-size: 15px; font-variant-numeric: tabular-nums; }
+.edu-list .when { color: var(--ink-2); font-size: 15px; font-variant-numeric: tabular-nums; }
 .edu-list .what { font-family: var(--display); font-size: 22px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
 .edu-list .where { color: var(--ink-2); font-size: 15px; margin-top: 6px; }
 
@@ -582,3 +582,15 @@ ul, ol { list-style: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Foco por teclado ---------- */
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.pill:focus-visible,
+.btn:focus-visible,
+.lang:focus-visible { outline-offset: 4px; }
