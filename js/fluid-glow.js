@@ -1,4 +1,4 @@
-// Ola de luz animada en WebGL, portada desde app-fluid-glow de clinily-angular.
+// Ola de luz animada en WebGL, portada desde app-fluid-glow de clinily-angular (clinily-core).
 // Una capa fija pegada al borde inferior de la pantalla. Su estado sale de la posición del
 // scroll en cada frame (sin IntersectionObserver ni temporizadores), así que siempre coincide.
 
@@ -81,7 +81,8 @@ void main() {
   // Cuerpo fijo de la banda: siempre tiene altura visible, las crestas se montan encima
   intensity = max(intensity, smoothstep(0.55, 0.0, uv.y) * 0.7);
 
-  vec3 pale = mix(vec3(1.0), u_color, 0.3);
+  // Fondo oscuro: la zona tenue es verde apagado en vez de blanco
+  vec3 pale = u_color * 0.45;
   vec3 bright = mix(u_color, vec3(0.75, 1.0, 0.6), 0.25);
   vec3 col = mix(pale, u_color, smoothstep(0.1, 0.6, intensity));
   col = mix(col, bright, l3 * 0.35);
@@ -91,8 +92,8 @@ void main() {
 }
 `;
 
-const BAND_VH = 18; // altura de la banda asentada, en vh
-const FULL_VH = 100; // al entrar, la ola ocupa la pantalla entera
+const BAND_VH = 16; // altura de la banda asentada, en vh
+const FULL_VH = 55; // al entrar, la ola sube hasta media pantalla
 const ENTER_ZONE = 0.6; // fracción de la pantalla en la que se produce la entrada/salida
 const ORIGIN_BOTTOM = 0;
 

@@ -1,146 +1,113 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-accent="base">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Sergio García López — Software Engineer. Experience, education and projects." />
-    <meta name="theme-color" content="#f5f5f7" />
+    <title>Sergio García López — Software Engineer</title>
+    <meta name="description" content="Sergio García López, Software Engineer en València. Cofundador y CTO de Clinily e ingeniero de software en Fourvenues." />
+    <meta name="theme-color" content="#0b0c0f" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Sergio García López — Software Engineer" />
-    <meta property="og:description" content="Experiencia, formación y proyectos de Sergio García López, Software Engineer en València." />
-    <meta property="og:image" content="https://sergiosoftdev.github.io/src/photo.jpeg" />
+    <meta property="og:description" content="Cofundador y CTO de Clinily e ingeniero de software en Fourvenues. Productos web de principio a fin." />
+    <meta property="og:image" content="https://sergiosoftdev.github.io/img/photo.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <title>Sergio García López — Software Engineer</title>
 
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='18' text-anchor='middle' fill='%23f5f5f7'%3ES%3C/text%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0c0f'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='18' text-anchor='middle' fill='%23f2efe8'%3ES%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles/styles.css" />
 
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-        }
-      }
-    </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-    <script type="module" src="src/main.js" defer></script>
+    <script type="module" src="js/main.js"></script>
   </head>
   <body>
+    <a class="skip" href="#experiencia" data-i18n="skip">Saltar al contenido</a>
+
     <nav class="nav" id="nav">
       <a href="#top" class="nav-name">Sergio García</a>
       <div class="nav-links">
-        <a href="#experiencia" data-i18n="nav_experience">Experiencia</a>
-        <a href="#formacion" data-i18n="nav_education">Formación</a>
+        <a href="#experiencia" data-i18n="nav_work">Experiencia</a>
         <a href="#proyectos" data-i18n="nav_projects">Proyectos</a>
+        <a href="#trayectoria" data-i18n="nav_experience">Trayectoria</a>
         <a href="#contacto" data-i18n="nav_contact">Contacto</a>
         <button class="lang" id="lang-toggle" type="button" data-i18n-label="lang_label">EN</button>
       </div>
     </nav>
 
-    <!-- HERO -->
     <header class="hero" id="top">
-      <canvas id="hero-canvas" aria-hidden="true"></canvas>
-      <div class="hero-text">
-        <p class="kicker" data-split data-i18n="hero_kicker">Software Engineer</p>
-        <h1 class="hero-title" data-split>Sergio García López</h1>
-        <p class="hero-lead" id="lead" data-split></p>
+      <canvas id="contours" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <p class="kicker" data-i18n="hero_kicker">Software Engineer · València</p>
+        <h1 class="hero-title"><span class="line">Sergio</span> <span class="line">García López</span></h1>
+        <p class="hero-lead" id="lead"></p>
+        <div class="now">
+          <p class="kicker mono" data-i18n="now">Ahora</p>
+          <ol class="now-list" id="now"></ol>
+        </div>
       </div>
-      <div class="scroll-cue" aria-hidden="true"><span></span></div>
     </header>
 
-    <!-- PRESENTACIÓN -->
-    <section class="statement">
-      <div class="portrait-wrap">
-        <figure class="portrait">
-          <img src="src/photo.jpeg" alt="Sergio García López" loading="lazy" />
-        </figure>
-        <p class="portrait-caption">
-          <strong>Sergio García López</strong>
-          <span id="caption-role"></span>
-        </p>
-      </div>
-      <p class="statement-text" id="statement" data-i18n="statement"></p>
-    </section>
-
     <main>
-      <!-- EXPERIENCIA -->
-      <section id="experiencia" class="section">
-        <div class="section-grid">
+      <section class="work" id="experiencia">
+        <div class="section-head wrap">
+          <p class="kicker" data-i18n="work_kicker">Dónde trabajo</p>
+          <h2 class="section-title" data-i18n="work_title">Experiencia.</h2>
+        </div>
+        <div id="pro"></div>
+      </section>
+
+      <section class="personal" id="proyectos" data-accent="base">
+        <div class="section-head wrap">
+          <p class="kicker" data-i18n="personal_kicker">Fuera del trabajo</p>
+          <h2 class="section-title" data-i18n="personal_title">Proyectos personales.</h2>
+        </div>
+        <div class="cards wrap" id="personal"></div>
+      </section>
+
+      <section class="section wrap" id="trayectoria" data-accent="base">
+        <div class="split">
           <div class="section-head">
             <p class="kicker" data-i18n="exp_kicker">Trayectoria</p>
             <h2 class="section-title" data-i18n="exp_title">Experiencia.</h2>
           </div>
-          <div class="timeline-wrap">
-            <span class="timeline-line"></span>
-            <ol class="timeline" id="timeline"></ol>
-          </div>
+          <ol class="timeline" id="timeline"></ol>
+        </div>
+        <div class="split">
+          <p class="kicker" data-i18n="edu_kicker">Formación</p>
+          <ul class="edu" id="education"></ul>
+        </div>
+        <div class="split">
+          <p class="kicker" data-i18n="skills_kicker">Herramientas</p>
+          <div class="skills" id="skills"></div>
         </div>
       </section>
 
-      <!-- CASO DE ESTUDIO: Clinily -->
-      <section id="clinily" class="section case">
-        <p class="kicker" id="case-kicker"></p>
-        <h2 class="case-logo-wrap" id="case-title"></h2>
-        <p class="case-intro" id="case-intro"></p>
-        <ul class="case-grid" id="case-grid"></ul>
-        <div class="chips" id="case-stack"></div>
-        <div class="contact-links case-links" id="case-links"></div>
-      </section>
-
-      <!-- FORMACIÓN -->
-      <section id="formacion" class="section">
-        <div class="section-grid">
-          <div class="section-head">
-            <p class="kicker" data-i18n="edu_kicker">Formación</p>
-            <h2 class="section-title" data-i18n="edu_title">Títulos.</h2>
-          </div>
-          <div class="stack-list">
-            <ul class="edu-list" id="education"></ul>
-            <div class="cert-block" id="certs-block">
-              <p class="kicker" data-i18n="certs">Certificaciones</p>
-              <ul class="edu-list" id="certs"></ul>
-            </div>
-            <div class="cert-block">
-              <p class="kicker" data-i18n="languages">Idiomas</p>
-              <ul class="edu-list" id="languages"></ul>
-            </div>
-            <div class="cert-block">
-              <p class="kicker" data-i18n="tools">Herramientas</p>
-              <div class="chips" id="skills"></div>
-            </div>
-          </div>
+      <section class="section wrap earlier" id="antes" data-accent="base">
+        <div class="section-head">
+          <p class="kicker" data-i18n="earlier_kicker">Antes</p>
+          <h2 class="section-title small" data-i18n="earlier_title">Primeros proyectos.</h2>
         </div>
+        <ul class="earlier-list" id="earlier"></ul>
       </section>
 
-      <!-- PROYECTOS: scroll horizontal fijado -->
-      <section class="projects" id="proyectos">
-        <div class="projects-sticky">
-          <div class="projects-head">
-            <p class="kicker" data-i18n="proj_kicker">Trabajo personal</p>
-            <h2 class="section-title" data-i18n="proj_title">Proyectos.</h2>
-          </div>
-          <div class="projects-track" id="project-track"></div>
-        </div>
-      </section>
-
-      <!-- CONTACTO -->
-      <section class="contact section" id="contacto">
+      <section class="section wrap contact" id="contacto" data-accent="base">
+        <img class="avatar" src="img/photo.jpg" alt="Sergio García López" width="88" height="88" loading="lazy" />
         <p class="kicker" data-i18n="contact_kicker">Contacto</p>
-        <h2 class="contact-title" id="contact-title" data-i18n="contact_title">Hablemos.</h2>
-        <p class="contact-sub" data-i18n="contact_sub">Abierto a proyectos y nuevas oportunidades.</p>
+        <h2 class="contact-title" data-i18n="contact_title">Hablemos.</h2>
+        <p class="contact-sub" data-i18n="contact_sub"></p>
         <div class="contact-actions">
-          <button class="pill" id="copy-email" type="button">
+          <button class="pill solid" id="copy-email" type="button" data-i18n-label="copy_hint">
             <span id="email-label"></span>
           </button>
-          <div id="contact-links" class="contact-links-inner"></div>
+          <span id="contact-links" class="contact-links"></span>
         </div>
-        <p class="contact-phone"><a id="phone-link" href="#"></a></p>
+        <p class="contact-phone mono"><a id="phone-link" href="#"></a></p>
       </section>
     </main>
 
-    <footer class="footer">
+    <footer class="footer wrap mono">
       <span>© <span id="year">2026</span> Sergio García López</span>
       <span data-i18n="footer_place">València, España</span>
     </footer>
